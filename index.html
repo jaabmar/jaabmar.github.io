@@ -1,11 +1,11 @@
 ---
 layout: default
 title: Javier Abad
-description: Javier Abad is a PhD student at the ETH AI Center working on language model safety, privacy-preserving machine learning, and trustworthy AI.
+description: Javier Abad is a Research Scientist at Google DeepMind working on Gemini post-training, language model safety, and trustworthy AI.
 image: /artifacts/social-preview.png
 ---
-<div class="page">
-  <header class="topbar" id="top">
+<div class="page" id="top">
+  <header class="topbar">
     <div class="brand">
       <a class="brand-link" href="#top" aria-label="Javier Abad home">
         <h1>Javier Abad</h1>
@@ -18,6 +18,7 @@ image: /artifacts/social-preview.png
       <a class="nav-cv" href="{{ '/assets/cv.pdf' | relative_url }}">Short CV</a>
     </nav>
   </header>
+  <div class="topbar-spacer" aria-hidden="true"></div>
 
   <main>
     <section id="about">
@@ -25,14 +26,16 @@ image: /artifacts/social-preview.png
       <div class="about-grid">
         <div>
           <p>
-            I'm a PhD student in machine learning and a Fellow at the
-            <a href="https://ai.ethz.ch/" target="_blank" rel="noreferrer">ETH AI Center</a>, advised by
+            I'm a Research Scientist at
+            <a href="https://deepmind.google/" target="_blank" rel="noreferrer">Google DeepMind</a> working on
+            Gemini post-training. I completed my PhD in machine learning as a Fellow at the
+            <a href="https://ai.ethz.ch/" target="_blank" rel="noreferrer">ETH AI Center</a> advised by
             <a href="https://sml.inf.ethz.ch/group/fannyy/" target="_blank" rel="noreferrer">Fanny Yang</a>.
           </p>
           <p>
-            My research focuses on language model alignment and safety, privacy-preserving machine learning,
+            My PhD research focused on language model alignment and safety, privacy-preserving machine learning,
             and trustworthy machine learning more broadly.
-            During my PhD, I worked on pretraining visual generation models at Apple and on language model
+            During that time, I also worked on pretraining visual generation models at Apple and on language model
             distillation at Google DeepMind. Before my PhD, I was a Research Scientist at Featurespace.
             Earlier, I spent time at the University of Cambridge, researching conformal prediction with
             <a href="https://mlg.eng.cam.ac.uk/adrian/" target="_blank" rel="noreferrer">Adrian Weller MBE</a>
@@ -42,12 +45,9 @@ image: /artifacts/social-preview.png
           {% include social-icons.html %}
         </div>
         <div class="portrait">
-          <img src="{{ '/artifacts/portrait.jpeg' | relative_url }}" alt="Javier Abad, PhD student at the ETH AI Center" />
+          <img src="{{ '/artifacts/portrait.jpeg' | relative_url }}" alt="Javier Abad, Research Scientist at Google DeepMind" />
         </div>
       </div>
-      <p class="site-update">
-        <em><strong>Update:</strong> Starting in July, I will rejoin Google DeepMind as a Research Scientist working on Gemini post-training.</em>
-      </p>
     </section>
 
     <section id="research">
@@ -83,50 +83,27 @@ image: /artifacts/social-preview.png
               {% else %}
                 <div class="paper-title">{{ paper.title }}</div>
               {% endif %}
-              {% if paper.presentation %}
-                <span class="paper-badge">{{ paper.presentation }}</span>
-              {% endif %}
             </div>
             <div class="paper-authors">{{ paper_authors }}.</div>
             <div class="paper-meta">
               <span class="paper-venue">{{ paper.venue }}</span>
+              <span class="paper-meta-separator" aria-hidden="true">·</span>
               <span class="paper-year">{{ paper.year }}</span>
-            </div>
-            {% if paper.links %}
-              <div class="paper-links">
+              {% if paper.presentation %}
+                <span class="paper-meta-separator" aria-hidden="true">·</span>
+                <span class="paper-presentation">{{ paper.presentation }}</span>
+              {% endif %}
+              {% if paper.links %}
                 {% for link in paper.links %}
+                  <span class="paper-meta-separator" aria-hidden="true">·</span>
                   <a
                     href="{{ link.url }}"
                     target="_blank"
                     rel="noreferrer"
-                    aria-label="{{ link.label | capitalize }}"
-                    title="{{ link.label | capitalize }}"
-                  >
-                    {% if link.label == "paper" %}
-                      <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M8 3.5h6.5L19 8v12.5H8z"></path>
-                        <path d="M14.5 3.5V8H19"></path>
-                        <path d="M10.5 12h6"></path>
-                        <path d="M10.5 15h6"></path>
-                      </svg>
-                    {% elsif link.label == "code" %}
-                      <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M9 8 5 12l4 4"></path>
-                        <path d="M15 8 19 12l-4 4"></path>
-                        <path d="M13.5 6.5 10.5 17.5"></path>
-                      </svg>
-                    {% elsif link.label == "talk" %}
-                      <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M8.5 6.5 17 12l-8.5 5.5z"></path>
-                      </svg>
-                    {% else %}
-                      <span>{{ link.label }}</span>
-                    {% endif %}
-                    <span class="sr-only">{{ link.label | capitalize }}</span>
-                  </a>
+                  >{{ link.label | capitalize }}</a>
                 {% endfor %}
-              </div>
-            {% endif %}
+              {% endif %}
+            </div>
           </li>
         {% endfor %}
       </ul>
@@ -138,13 +115,15 @@ image: /artifacts/social-preview.png
         {% for item in site.data.news %}
           <li>
             <span class="date">{{ item.date }}</span>
-            {% if item.prefix and item.link_url and item.link_text %}
-              {{ item.prefix }}
-              <a href="{{ item.link_url }}" target="_blank" rel="noreferrer">{{ item.link_text }}</a>
-              {{ item.suffix }}
-            {% else %}
-              {{ item.text }}
-            {% endif %}
+            <span class="news-text">
+              {% if item.prefix and item.link_url and item.link_text %}
+                {{ item.prefix }}
+                <a href="{{ item.link_url }}" target="_blank" rel="noreferrer">{{ item.link_text }}</a>
+                {{ item.suffix }}
+              {% else %}
+                {{ item.text }}
+              {% endif %}
+            </span>
           </li>
         {% endfor %}
       </ul>
@@ -153,3 +132,46 @@ image: /artifacts/social-preview.png
 
   <footer class="footer">© {{ site.time | date: "%Y" }} {{ site.author.name }}. All rights reserved.</footer>
 </div>
+
+<script>
+  (() => {
+    const topbar = document.querySelector(".topbar");
+    const spacer = document.querySelector(".topbar-spacer");
+
+    if (!topbar || !spacer) return;
+
+    let compactAt = 0;
+    let ticking = false;
+
+    const measure = () => {
+      if (!topbar.classList.contains("is-compact")) {
+        compactAt = topbar.offsetTop + topbar.offsetHeight;
+        spacer.style.height = `${topbar.offsetHeight}px`;
+      }
+    };
+
+    const update = () => {
+      const compact = window.scrollY > compactAt;
+      topbar.classList.toggle("is-compact", compact);
+      spacer.classList.toggle("is-active", compact);
+      ticking = false;
+    };
+
+    measure();
+    update();
+
+    window.addEventListener("scroll", () => {
+      if (!ticking) {
+        window.requestAnimationFrame(update);
+        ticking = true;
+      }
+    }, { passive: true });
+
+    window.addEventListener("resize", () => {
+      topbar.classList.remove("is-compact");
+      spacer.classList.remove("is-active");
+      measure();
+      update();
+    });
+  })();
+</script>

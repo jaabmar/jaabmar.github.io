@@ -1,10 +1,10 @@
 title: Javier Abad
-tagline: PhD Student in AI Safety and Machine Learning at ETH AI Center
-description: Javier Abad is a PhD student at the ETH AI Center working on language model safety, privacy-preserving machine learning, and trustworthy AI.
+tagline: Research Scientist at Google DeepMind
+description: Javier Abad is a Research Scientist at Google DeepMind working on Gemini post-training, language model safety, and trustworthy AI.
 url: "https://jaabmar.github.io"
 baseurl: ""
 lang: en
-timezone: Europe/Madrid
+timezone: Europe/Zurich
 
 author:
   name: Javier Abad
