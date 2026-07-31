@@ -15,10 +15,17 @@
         "@type": "Person",
         "@id": "{{ site.url }}/#person",
         "name": "{{ site.author.name }}",
+        "givenName": "Javier",
+        "familyName": "Abad Martínez",
         "alternateName": [
-          "{{ site.author.full_name }}"
+          "{{ site.author.short_name }}",
+          "{{ site.author.ascii_name }}"
         ],
         "url": "{{ site.url }}/",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "{{ site.url }}/"
+        },
         "image": "{{ site.url }}/artifacts/portrait.jpeg",
         "description": {{ site.description | jsonify }},
         "jobTitle": "Research Scientist at Google DeepMind",
@@ -47,6 +54,7 @@
           "Conformal prediction"
         ],
         "sameAs": [
+          "https://sml.inf.ethz.ch/group/javiera/",
           "https://www.linkedin.com/in/{{ site.linkedin_username }}/",
           "https://scholar.google.es/citations?user={{ site.scholar_userid }}&hl=es",
           "https://twitter.com/{{ site.twitter_username }}",

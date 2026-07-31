@@ -1,15 +1,18 @@
-title: Javier Abad
+title: Javier Abad Martínez
 tagline: Research Scientist at Google DeepMind
-description: Javier Abad is a Research Scientist at Google DeepMind working on Gemini post-training, language model safety, and trustworthy AI.
+description: Javier Abad Martínez is a Research Scientist at Google DeepMind working on Gemini post-training, language model safety, and trustworthy AI.
 url: "https://jaabmar.github.io"
 baseurl: ""
 lang: en
 timezone: Europe/Zurich
 
 author:
-  name: Javier Abad
-  full_name: Javier Abad Martinez
-  email: javier.abadmartinez@ai.ethz.ch
+  name: Javier Abad Martínez
+  short_name: Javier Abad
+  ascii_name: Javier Abad Martinez
+  type: Person
+  url: https://jaabmar.github.io/#person
+  email: jaabmar@gmail.com
   twitter: JavierAbadM
 
 scholar_userid: gGHkUhkAAAAJ
@@ -18,15 +21,15 @@ twitter_username: JavierAbadM
 github_username: jaabmar
 google_site_verification: google9b945301095086cd
 google_analytics: G-H16ZYGFNH2
-logo: /artifacts/portrait.jpeg
 
 twitter:
   username: JavierAbadM
   card: summary_large_image
 
 social:
-  name: Javier Abad
+  name: Javier Abad Martínez
   links:
+    - https://sml.inf.ethz.ch/group/javiera/
     - https://www.linkedin.com/in/javiabadm/
     - https://scholar.google.es/citations?user=gGHkUhkAAAAJ&hl=es
     - https://twitter.com/JavierAbadM
