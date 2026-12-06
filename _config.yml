@@ -12,7 +12,7 @@ author:
   ascii_name: Javier Abad Martinez
   type: Person
   url: https://jaabmar.github.io/#person
-  email: jaabmar@gmail.com
+  email: jaabmar@google.com
   twitter: JavierAbadM
 
 scholar_userid: gGHkUhkAAAAJ
@@ -44,6 +44,17 @@ defaults:
 plugins:
   - jekyll-seo-tag
   - jekyll-sitemap
+
+exclude:
+  - CNAME
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor/bundle/
+  - vendor/cache/
+  - vendor/gems/
+  - vendor/ruby/
+  - assets/main.tex
 
 kramdown:
   input: GFM

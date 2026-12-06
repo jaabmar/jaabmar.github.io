@@ -1,121 +1,140 @@
-\documentclass[letterpaper,10pt]{article}
+% Build with LuaLaTeX (TeX Live 2026).
+\DocumentMetadata{lang=en, tagging=on}
+\documentclass[a4paper,10pt]{article}
 
-\usepackage[utf8]{inputenc}
-\usepackage[T1]{fontenc}
-\usepackage[margin=0.38in]{geometry}
-\usepackage[hidelinks]{hyperref}
-\usepackage{array}
-\usepackage{titlesec}
+\usepackage[hmargin=0.56in,vmargin=0.48in]{geometry}
+\usepackage{fontspec}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\setmainfont{Latin Modern Roman}
+\definecolor{link}{HTML}{284257}
+\definecolor{divider}{HTML}{A8A8A8}
+\hypersetup{
+  pdftitle={Javier Abad Martínez - Curriculum Vitae},
+  pdfauthor={Javier Abad Martínez},
+  pdfdisplaydoctitle=true,
+  colorlinks=true,
+  urlcolor=link
+}
 
 \pagestyle{empty}
-\urlstyle{same}
+\raggedright
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{0pt}
-\setlength{\tabcolsep}{0pt}
+\setlength{\parskip}{0.8pt}
 
-\newcommand{\namefont}{\LARGE\bfseries}
-\newcommand{\sectionfont}{\fontsize{11.2}{11.8}\selectfont\bfseries\scshape}
-\newcommand{\entryfont}{\fontsize{10.55}{10.95}\selectfont\bfseries}
-\newcommand{\detailfont}{\fontsize{9.0}{9.8}\selectfont}
-\newcommand{\rowgap}{\vspace{2.0pt}}
-\newcommand{\sectiontopspace}{7.0pt}
-\newcommand{\sectionbottomspace}{4.2pt}
+\makeatletter
+\renewcommand{\section}{%
+  \@startsection{section}{1}{\z@}{-8.5pt}{2.5pt}{\normalfont\large\bfseries}%
+}
+\makeatother
 
-\titleformat{\section}{\sectionfont}{}{0pt}{}[\vspace{-2pt}\titlerule]
-\titlespacing*{\section}{0pt}{\sectiontopspace}{\sectionbottomspace}
-
-\newcommand{\entry}[4]{%
-  \begin{tabular*}{\textwidth}{@{}p{0.74\textwidth}@{\extracolsep{\fill}}r@{}}
-    {\entryfont #1} & #2 \\
-    \textit{#3} & \textit{#4}
-  \end{tabular*}\par\rowgap
+\newcommand{\cvsection}[1]{%
+  \section*{#1}%
+  {\color{divider}\hrule height 0.45pt}%
+  \nobreak\vspace{2.5pt}%
 }
 
-\newcommand{\detail}[1]{%
-  {\detailfont #1}\par\rowgap
-}
+\newenvironment{organization}[2]{%
+  \textbf{#1}, #2\par\nobreak
+  \setlength{\leftskip}{0.8em}%
+}{\par\addvspace{2.5pt}}
 
-\newcommand{\publication}[2]{%
-  \begin{tabular*}{\textwidth}{@{}p{0.81\textwidth}@{\extracolsep{\fill}}r@{}}
-    #1 & \textit{#2}
-  \end{tabular*}\par\rowgap
-}
+% Keep a real space before the aligned text in the PDF's reading order.
+\newcommand{\cvrow}[2]{#1\unskip\nobreak\hfill\enspace\mbox{\symbol{32}#2}\par}
 
-\newcommand{\talk}[3]{%
-  \begin{tabular*}{\textwidth}{@{}p{0.21\textwidth}@{\extracolsep{\fill}}p{0.54\textwidth}@{\extracolsep{\fill}}>{\raggedleft\arraybackslash}p{0.20\textwidth}@{}}
-    {\entryfont #1} & #2 & \textit{#3}
-  \end{tabular*}\par\rowgap
-}
-
-\newcommand{\datedline}[2]{%
-  \begin{tabular*}{\textwidth}{@{}p{0.86\textwidth}@{\extracolsep{\fill}}r@{}}
-    #1 & #2
-  \end{tabular*}\par\rowgap
-}
-
-\newcommand{\plainline}[2]{%
-  \textbf{#1:} #2\par\rowgap
-}
+\newcommand{\publication}[3]{\cvrow{\href{#1}{#2}}{#3}}
 
 \begin{document}
-\fontsize{10.15}{10.95}\selectfont
+\fontsize{10.4}{12}\selectfont
 
-\begin{center}
-  {\namefont Javier Abad Martínez}\\[2pt]
-  Research Scientist, Google DeepMind\\[1pt]
-  \href{mailto:jaabmar@gmail.com}{jaabmar@gmail.com}
-  \quad \href{https://jaabmar.github.io}{jaabmar.github.io}
-  \quad \href{https://scholar.google.es/citations?user=gGHkUhkAAAAJ&hl=es}{Google Scholar}
-  \quad \href{https://github.com/jaabmar}{GitHub}
-  \quad \href{https://www.linkedin.com/in/javiabadm/}{LinkedIn}
-\end{center}
-\vspace{-7pt}
+{\centering
+  {\LARGE\bfseries Javier Abad Martínez}\par
+  Research Scientist, Google DeepMind\par
+  \href{mailto:jaabmar@google.com}{jaabmar@google.com},
+  \href{https://jaabmar.github.io/}{jaabmar.github.io},
+  \href{https://scholar.google.com/citations?user=gGHkUhkAAAAJ&hl=en}{Google Scholar},
+  \href{https://github.com/jaabmar}{GitHub},
+  \href{https://www.linkedin.com/in/javiabadm/}{LinkedIn}\par
+}
 
-\section*{Research Interests}
-Language model safety and alignment; privacy-preserving machine learning; causal inference.
+\cvsection{Research Interests}
 
-\section*{Education}
-\entry{ETH Zurich}{Dec. 2022 -- Jul. 2026}{PhD in Machine Learning; advised by Prof. \href{https://sml.inf.ethz.ch/group/fannyy/}{Fanny Yang}}{Zurich, Switzerland}
-\detail{ETH AI Center Doctoral Fellow; Simons Institute visitor (UC Berkeley), Fall 2024; \href{https://digital-strategy.ec.europa.eu/en/policies/contents-code-gpai}{GPAI Code of Practice} expert group member.}
-\entry{University of Cambridge}{Oct. 2020 -- Aug. 2021}{MPhil in Machine Learning and Machine Intelligence; awarded with Distinction}{Cambridge, UK}
-\entry{Universidad Politécnica de Valencia}{Sep. 2015 -- Jul. 2020}{BSc in Telecommunications Engineering; BSc in Business Administration}{Valencia, Spain}
-% \detail{GPAs: Telecommunications 96\%; Business 95\%; Georgia Tech exchange 4.0/4.0.}
+Language model safety and alignment, privacy-preserving machine learning, and causal inference.
 
-\section*{Research Experience}
-\entry{Google DeepMind}{Jul. 2026 -- Present}{Research Scientist, \href{https://deepmind.google/models/gemini/}{Gemini} Post-training}{Zurich, Switzerland}
-\entry{Google DeepMind}{Oct. 2025 -- Dec. 2025}{PhD Student Researcher, \href{https://deepmind.google/models/gemma/}{Gemma} Post-training}{Zurich, Switzerland}
-\entry{Apple}{Mar. 2025 -- Oct. 2025}{Machine Learning Researcher, Visual Generation \& AI Safety}{Cupertino, CA / Zurich}
-\entry{Featurespace}{Mar. 2022 -- Nov. 2022}{Research Scientist}{London, UK}
-\entry{University of Cambridge}{Oct. 2021 -- Feb. 2022}{Research Assistant, Machine Learning Group (\href{https://cbl.eng.cam.ac.uk/}{CBL}) with \href{https://mlg.eng.cam.ac.uk/adrian/}{Adrian Weller MBE}}{Cambridge, UK}
-\entry{University of Cambridge}{Apr. 2021 -- Aug. 2021}{Research Assistant, Van der Schaar Lab with Prof. \href{https://www.vanderschaar-lab.com/prof-mihaela-van-der-schaar/}{Mihaela van der Schaar}}{Cambridge, UK}
-\entry{Universidad Politécnica de Valencia}{Nov. 2019 -- Jul. 2020}{Research Assistant, Computer Vision \& Behavior Analysis Lab}{Valencia, Spain}
+\cvsection{Research Experience}
 
-\section*{Selected Publications}
-\publication{\href{https://arxiv.org/abs/2502.04262}{Efficient Randomized Experiments Using Foundation Models}}{NeurIPS 2025}
-\publication{\href{https://arxiv.org/abs/2412.06619}{Copyright-Protected Language Generation via Adaptive Model Fusion}}{ICLR 2025, Oral}
-\publication{\href{https://arxiv.org/abs/2401.17823}{Privacy-Preserving Data Release via Optimal Transport and Particle Gradient Descent}}{ICML 2024}
-\publication{\href{https://arxiv.org/abs/2404.18905}{Detecting Critical Treatment Effect Bias in Small Subgroups}}{UAI 2024}
-\publication{\href{https://arxiv.org/abs/2312.03871}{Hidden Yet Quantifiable: Lower Bounds for Confounding Strength}}{AISTATS 2024}
-\publication{\href{https://arxiv.org/abs/2202.01315}{Approximating Full Conformal Prediction at Scale via Influence Functions}}{AAAI 2023, Oral}
+\begin{organization}{Google DeepMind}{Zurich, Switzerland}
+\cvrow{Research Scientist, \href{https://deepmind.google/models/gemini/}{Gemini post-training}}{Jul 2026 -- Present}
+\cvrow{PhD Student Researcher, language model distillation for \href{https://deepmind.google/models/gemma/}{Gemma post-training}}{Sep 2025 -- Dec 2025}
+\end{organization}
 
-\section*{Selected Talks}
-\talk{Google DeepMind}{Inference-time compute for student--teacher distillation}{Zurich, 2025}
-\talk{Apple}{Pre-training visual generation models}{Zurich, 2025}
-\talk{ICLR 2025}{Adaptive model fusion for copyright protection}{Singapore, 2025}
-\talk{Hasler Foundation}{Reliable inference from observational data}{Bern, 2024}
-\talk{ETH AI Center}{Lower bounds for hidden confounding strength}{Zurich, 2024}
-\talk{AAAI 2023}{Scaling conformal prediction with influence functions}{Washington, DC, 2023}
+\begin{organization}{Apple}{Cupertino, CA and Zurich, Switzerland}
+\cvrow{Machine Learning Researcher, visual generation pretraining and AI safety}{Mar 2025 -- Oct 2025}
+\end{organization}
 
-\section*{Awards and Fellowships}
-\datedline{Excellence Fellowship in the Valencian Community}{2023}
-\datedline{Best Engineering Graduate, Capitanía General de Valencia}{2022}
-\datedline{ETH AI Center Doctoral Fellowship}{2022}
-\datedline{``La Caixa'' Excellence Fellowship (declined)}{2021}
-\datedline{Best Graduate, Telecommunications Engineering and Business Administration (separate awards)}{2021}
-\datedline{First place, Spanish national ranking of Telecommunications Engineering students}{2021}
+\begin{organization}{Featurespace}{London, UK}
+\cvrow{Research Scientist, machine learning for fraud detection}{Mar 2022 -- Nov 2022}
+\end{organization}
 
-\section*{Skills and Languages}
-\plainline{Technical}{Python, PyTorch, JAX, TensorFlow, Triton, MATLAB.}
-\plainline{Languages}{Spanish and Catalan (native); English (fluent, C2); German (B1).}
+\begin{organization}{University of Cambridge}{UK}
+\cvrow{Research Assistant, \href{https://cbl.eng.cam.ac.uk/}{Machine Learning Group (CBL)} with \href{https://mlg.eng.cam.ac.uk/adrian/}{Adrian Weller MBE}}{Oct 2021 -- Feb 2022}
+\cvrow{Research Assistant, Van der Schaar Lab with \href{https://www.vanderschaar-lab.com/prof-mihaela-van-der-schaar/}{Mihaela van der Schaar}}{Apr 2021 -- Aug 2021}
+\end{organization}
+
+\begin{organization}{Universidad Politécnica de Valencia}{Spain}
+\cvrow{Research Assistant, Computer Vision \& Behavior Analysis Lab}{Nov 2019 -- Jul 2020}
+\end{organization}
+
+\cvsection{Selected Publications}
+
+\publication{https://arxiv.org/abs/2502.04262}{Efficient Randomized Experiments Using Foundation Models}{NeurIPS 2025}
+\publication{https://arxiv.org/abs/2412.06619}{Copyright-Protected Language Generation via Adaptive Model Fusion}{ICLR 2025 (oral)}
+\publication{https://proceedings.mlr.press/v235/donhauser24a.html}{Privacy-Preserving Data Release Leveraging Optimal Transport and Particle Gradient Descent}{ICML 2024}
+\publication{https://arxiv.org/abs/2404.18905}{Detecting Critical Treatment Effect Bias in Small Subgroups}{UAI 2024}
+\publication{https://proceedings.mlr.press/v238/de-bartolomeis24a.html}{Hidden Yet Quantifiable: A Lower Bound for Confounding Strength Using Randomized Trials}{AISTATS 2024}
+\publication{https://arxiv.org/abs/2202.01315}{Approximating Full Conformal Prediction at Scale via Influence Functions}{AAAI 2023 (oral)}
+
+\cvsection{Education}
+
+\begin{organization}{ETH Zurich}{Switzerland}
+\cvrow{PhD in Machine Learning, advised by \href{https://sml.inf.ethz.ch/group/fannyy/}{Fanny Yang}}{Dec 2022 -- Jul 2026}
+ETH AI Center Doctoral Fellow. Simons Institute visitor at UC Berkeley (fall 2024).
+\end{organization}
+
+\begin{organization}{University of Cambridge}{UK}
+\cvrow{MPhil in Machine Learning and Machine Intelligence, with distinction}{Oct 2020 -- Aug 2021}
+\end{organization}
+
+\begin{organization}{Universidad Politécnica de Valencia}{Spain}
+\cvrow{BSc in Telecommunications Engineering and BSc in Business Administration}{Sep 2015 -- Jul 2020}
+\end{organization}
+
+\cvsection{Selected Talks and Service}
+
+\cvrow{Inference-time compute for student--teacher distillation}{Google DeepMind, Zurich, 2025}
+\cvrow{Pretraining visual generation models}{Apple, Zurich, 2025}
+\cvrow{\href{https://iclr.cc/virtual/2025/oral/31785}{Adaptive model fusion for copyright protection}}{ICLR, Singapore, 2025}
+\cvrow{Reliable inference from observational data}{Hasler Foundation, Bern, 2024}
+\cvrow{Lower bounds for hidden confounding strength}{ETH AI Center, Zurich, 2024}
+\cvrow{Scaling conformal prediction with influence functions}{AAAI, Washington, DC, 2023}
+
+\vspace{2pt}
+Expert group member for the \href{https://digital-strategy.ec.europa.eu/en/policies/contents-code-gpai}{GPAI Code of Practice}.
+
+\cvsection{Awards and Fellowships}
+
+\cvrow{Excellence Fellowship in the Valencian Community}{2023}
+\cvrow{Best Engineering Graduate, Capitanía General de Valencia}{2022}
+\cvrow{ETH AI Center Doctoral Fellowship}{2022}
+\cvrow{La Caixa Excellence Fellowship (declined)}{2021}
+\cvrow{Best Graduate awards in Telecommunications Engineering and Business Administration}{2021}
+\cvrow{First in Spain's national ranking of telecommunications engineering students}{2021}
+
+\cvsection{Skills and Languages}
+
+\textbf{Technical skills} Python, PyTorch, JAX, TensorFlow, Triton, MATLAB
+
+\textbf{Languages} Spanish and Catalan (native), English (C2), German (B1)
 
 \end{document}
