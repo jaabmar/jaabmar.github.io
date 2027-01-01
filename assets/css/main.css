@@ -92,11 +92,11 @@ h1 {
 .topbar.is-compact {
   position: fixed;
   top: 0;
-  left: 50%;
+  left: 0;
+  right: 0;
   z-index: 20;
-  width: min(var(--max-width), calc(100% - 44px));
-  padding: 11px 0;
-  transform: translateX(-50%);
+  width: 100%;
+  padding: 11px max(22px, calc((100% - var(--max-width)) / 2));
   align-items: center;
   background: rgba(255, 255, 255, 0.96);
   box-shadow: 0 8px 20px rgba(32, 38, 33, 0.06);
@@ -157,7 +157,11 @@ main {
 section {
   padding: 34px 0 38px;
   border-bottom: 1px solid var(--line);
-  scroll-margin-top: 72px;
+  scroll-margin-top: 45px;
+}
+
+#about {
+  scroll-margin-top: 200px;
 }
 
 section:last-of-type {
@@ -178,6 +182,7 @@ p {
   margin: 0 0 16px;
   max-width: 40rem;
   overflow-wrap: break-word;
+  text-wrap: pretty;
 }
 
 .about-grid {
@@ -234,10 +239,10 @@ p {
 }
 
 .section-footnote {
-  margin-left: 0.25rem;
   color: var(--muted);
   font-size: 0.92rem;
   font-style: italic;
+  white-space: nowrap;
 }
 
 .news-list,
@@ -253,6 +258,11 @@ p {
 
 .paper-list li {
   margin-bottom: 28px;
+}
+
+.paper-list li:last-child,
+.news-list li:last-child {
+  margin-bottom: 0;
 }
 
 .news-list li {
@@ -271,6 +281,7 @@ p {
 
 .news-text {
   min-width: 0;
+  text-wrap: pretty;
 }
 
 .paper-heading {
@@ -288,6 +299,7 @@ p {
   line-height: 1.16;
   letter-spacing: 0;
   overflow-wrap: break-word;
+  text-wrap: pretty;
 }
 
 a.paper-title {
@@ -309,6 +321,7 @@ a.paper-title:hover {
 .paper-authors {
   margin-top: 2px;
   overflow-wrap: break-word;
+  text-wrap: pretty;
 }
 
 .paper-author-self {
@@ -405,8 +418,20 @@ a.paper-title:hover {
   }
 
   .topbar.is-compact {
-    width: min(var(--max-width), calc(100% - 28px));
-    padding: 12px 0;
+    padding: 12px 14px;
+  }
+
+  section {
+    scroll-margin-top: 44px;
+  }
+
+  .paper-venue {
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  .paper-venue + .paper-meta-separator {
+    display: none;
   }
 
   .topbar.is-compact .brand {
@@ -464,8 +489,7 @@ a.paper-title:hover {
   }
 
   .topbar.is-compact {
-    width: min(var(--max-width), calc(100% - 24px));
-    padding: 11px 0;
+    padding: 11px 12px;
   }
 
   .nav {
@@ -475,6 +499,7 @@ a.paper-title:hover {
 
   section {
     padding: 28px 0 32px;
+    scroll-margin-top: 42px;
   }
 
   h1 {
