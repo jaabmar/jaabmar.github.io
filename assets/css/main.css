@@ -428,6 +428,7 @@ a.paper-title:hover {
   .paper-venue {
     display: block;
     margin-bottom: 2px;
+    text-wrap: pretty;
   }
 
   .paper-venue + .paper-meta-separator {
