@@ -4,7 +4,7 @@
   --muted: #677168;
   --line: #d9ded7;
   --link: #7b2d3b;
-  --max-width: 900px;
+  --max-width: 880px;
   --body-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --display-font: Georgia, "Times New Roman", Times, serif;
 }
@@ -151,7 +151,7 @@ h1 {
 }
 
 main {
-  padding-top: 28px;
+  padding-top: 0;
 }
 
 section {
@@ -176,14 +176,14 @@ h2 {
 
 p {
   margin: 0 0 16px;
-  max-width: 38rem;
+  max-width: 40rem;
   overflow-wrap: break-word;
 }
 
 .about-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 190px;
-  gap: 34px;
+  gap: 48px;
   align-items: start;
 }
 
@@ -193,6 +193,7 @@ p {
 
 .portrait img {
   width: 100%;
+  height: auto;
   border-radius: 8px;
   border: 1px solid var(--line);
 }
@@ -200,16 +201,17 @@ p {
 .link-row {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-top: 10px;
+  gap: 2px;
+  margin-top: 4px;
+  margin-left: -9px;
 }
 
 .link-row a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 22px;
-  height: 22px;
+  width: 36px;
+  height: 36px;
   color: var(--muted);
   text-decoration: none;
 }
@@ -220,23 +222,19 @@ p {
 }
 
 .link-row svg {
-  width: 19px;
-  height: 19px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
 }
 
 .section-note {
   color: var(--muted);
   font-size: 1rem;
-  margin-bottom: 6px;
+  margin-bottom: 22px;
 }
 
 .section-footnote {
-  margin: 0 0 22px;
+  margin-left: 0.25rem;
   color: var(--muted);
   font-size: 0.92rem;
   font-style: italic;
@@ -263,7 +261,6 @@ p {
   gap: 16px;
   align-items: baseline;
   margin-bottom: 14px;
-  max-width: 44rem;
   overflow-wrap: break-word;
 }
 
@@ -368,7 +365,7 @@ a.paper-title:hover {
 
 .paper-meta-separator {
   margin: 0 0.45rem;
-  color: #a6ada7;
+  color: var(--muted);
 }
 
 .paper-meta a {
@@ -474,10 +471,6 @@ a.paper-title:hover {
   .nav {
     gap: 10px 14px;
     font-size: 0.75rem;
-  }
-
-  main {
-    padding-top: 22px;
   }
 
   section {
