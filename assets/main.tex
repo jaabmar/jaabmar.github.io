@@ -2,7 +2,7 @@
 \DocumentMetadata{lang=en, tagging=on}
 \documentclass[a4paper,10pt]{article}
 
-\usepackage[hmargin=0.56in,vmargin=0.48in]{geometry}
+\usepackage[hmargin=0.56in,vmargin=0.43in]{geometry}
 \usepackage{fontspec}
 \usepackage{xcolor}
 \usepackage{hyperref}
@@ -25,7 +25,7 @@
 
 \makeatletter
 \renewcommand{\section}{%
-  \@startsection{section}{1}{\z@}{-8.5pt}{2.5pt}{\normalfont\large\bfseries}%
+  \@startsection{section}{1}{\z@}{-7.5pt}{2.2pt}{\normalfont\large\bfseries}%
 }
 \makeatother
 
@@ -38,7 +38,7 @@
 \newenvironment{organization}[2]{%
   \textbf{#1}, #2\par\nobreak
   \setlength{\leftskip}{0.8em}%
-}{\par\addvspace{2.5pt}}
+}{\par\addvspace{2.0pt}}
 
 % Keep a real space before the aligned text in the PDF's reading order.
 \newcommand{\cvrow}[2]{#1\unskip\nobreak\hfill\enspace\mbox{\symbol{32}#2}\par}
@@ -70,7 +70,8 @@ Language model post-training, safety and alignment, privacy-preserving machine l
 \end{organization}
 
 \begin{organization}{Apple}{Cupertino, CA and Zurich, Switzerland}
-\cvrow{Machine Learning Researcher, visual generation pretraining and AI safety}{Mar 2025 -- Oct 2025}
+\cvrow{Machine Learning Researcher}{Mar 2025 -- Oct 2025}
+Pretraining multimodal language models for image and video generation, and AI safety.
 \end{organization}
 
 \begin{organization}{Featurespace}{London, UK}
@@ -78,11 +79,11 @@ Language model post-training, safety and alignment, privacy-preserving machine l
 \end{organization}
 
 \begin{organization}{University of Cambridge}{UK}
-\cvrow{Research Assistant, \href{https://cbl.eng.cam.ac.uk/}{Machine Learning Group (CBL)} with \href{https://mlg.eng.cam.ac.uk/adrian/}{Adrian Weller MBE}}{Oct 2021 -- Feb 2022}
+\cvrow{Research Assistant, \href{https://mlg.eng.cam.ac.uk/}{Machine Learning Group} with \href{https://mlg.eng.cam.ac.uk/adrian/}{Adrian Weller MBE}}{Oct 2021 -- Feb 2022}
 \cvrow{Research Assistant, Van der Schaar Lab with \href{https://www.vanderschaar-lab.com/prof-mihaela-van-der-schaar/}{Mihaela van der Schaar}}{Apr 2021 -- Aug 2021}
 \end{organization}
 
-\begin{organization}{Universidad Politécnica de Valencia}{Spain}
+\begin{organization}{Universidad Politécnica de Valencia (UPV)}{Spain}
 \cvrow{Research Assistant, Computer Vision \& Behavior Analysis Lab}{Nov 2019 -- Jul 2020}
 \end{organization}
 
@@ -99,21 +100,21 @@ Language model post-training, safety and alignment, privacy-preserving machine l
 
 \begin{organization}{ETH Zurich}{Switzerland}
 \cvrow{PhD in Machine Learning, advised by \href{https://sml.inf.ethz.ch/group/fannyy/}{Fanny Yang}}{Dec 2022 -- Jul 2026}
-ETH AI Center Doctoral Fellow. Simons Institute visitor at UC Berkeley (fall 2024).
+ETH AI Center Doctoral Fellow. Visiting researcher, Simons Institute, UC Berkeley (Fall 2024).
 \end{organization}
 
 \begin{organization}{University of Cambridge}{UK}
 \cvrow{MPhil in Machine Learning and Machine Intelligence, with distinction}{Oct 2020 -- Aug 2021}
 \end{organization}
 
-\begin{organization}{Universidad Politécnica de Valencia}{Spain}
+\begin{organization}{Universidad Politécnica de Valencia (UPV)}{Spain}
 \cvrow{BSc in Telecommunications Engineering and BSc in Business Administration}{Sep 2015 -- Jul 2020}
 \end{organization}
 
 \cvsection{Selected Talks and Service}
 
 \cvrow{Inference-time compute for student--teacher distillation}{Google DeepMind, Zurich, 2025}
-\cvrow{Pretraining visual generation models}{Apple, Zurich, 2025}
+\cvrow{Pretraining multimodal language models for image and video generation}{Apple, Zurich, 2025}
 \cvrow{\href{https://iclr.cc/virtual/2025/oral/31785}{Adaptive model fusion for copyright protection}}{ICLR, Singapore, 2025}
 \cvrow{Reliable inference from observational data}{Hasler Foundation, Bern, 2024}
 \cvrow{Lower bounds for hidden confounding strength}{ETH AI Center, Zurich, 2024}
@@ -122,21 +123,21 @@ ETH AI Center Doctoral Fellow. Simons Institute visitor at UC Berkeley (fall 202
 \vspace{2pt}
 Conference reviewer for ICLR, ICML, NeurIPS, and AISTATS.
 
-Expert group member for the \href{https://digital-strategy.ec.europa.eu/en/policies/contents-code-gpai}{EU GPAI Code of Practice}.
+Expert group member for the \href{https://digital-strategy.ec.europa.eu/en/policies/contents-code-gpai}{EU General-Purpose AI (GPAI) Code of Practice}.
 
 \cvsection{Awards and Fellowships}
 
-\cvrow{Excellence Fellowship in the Valencian Community}{2023}
+\cvrow{Academic Excellence Fellowship, Generalitat Valenciana}{2023}
 \cvrow{ETH AI Center Doctoral Fellowship}{2022}
 \cvrow{Best Engineering Student in Valencia, Capitanía General de Valencia}{2022}
-\cvrow{First in Spain's national ranking of telecommunications engineering students}{2021}
+\cvrow{Ranked 1st in Spain, Telecommunications Engineering Graduates}{2021}
 \cvrow{La Caixa Excellence Fellowship (declined)}{2021}
-\cvrow{Best Graduate awards in Telecommunications Engineering and Business Administration}{2021}
+\cvrow{Best Graduate Awards in Telecommunications Engineering and Business Administration, UPV}{2021}
 
 \cvsection{Skills and Languages}
 
 \textbf{Technical skills:} Python, PyTorch, JAX, TensorFlow, Triton, MATLAB
 
-\textbf{Languages:} Spanish and Catalan (native), English (C2), German (B1)
+\textbf{Languages:} Spanish and Catalan (native), English (fluent, C2), German (intermediate, B1)
 
 \end{document}
